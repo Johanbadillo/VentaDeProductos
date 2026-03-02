@@ -49,9 +49,7 @@ public class VentaServiceImpl implements VentaService {
 
     @Override
     public List<VentaResponseDTO> buscarCliente(String cliente) {
-        return ventaRepository.findAllByClienteIgnoreCase(cliente).stream()
-                .map(ventaMapper::entidadADTO)
-                .toList();
+        return null;
     }
 
     @Override

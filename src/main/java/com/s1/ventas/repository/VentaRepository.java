@@ -7,11 +7,8 @@ import java.util.List;
 
 public interface VentaRepository extends JpaRepository<Venta, Long> {
 
-    Venta findByClienteIgnoreCase(String cliente);
 
-    List<Venta> findAllByClienteIgnoreCase(String cliente);
 
-    boolean existsByClienteIgnoreCase(String cliente);
     Long countById(Long id);
 
 }

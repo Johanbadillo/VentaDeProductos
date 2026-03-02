@@ -3,7 +3,9 @@ package com.s1.ventas.mapper;
 import com.s1.ventas.dto.request.ProductoRequestDTO;
 import com.s1.ventas.dto.response.ProductoResponseDTO;
 import com.s1.ventas.model.Producto;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ProductoMapper {
 
     public ProductoResponseDTO entidadADTO(Producto producto) {

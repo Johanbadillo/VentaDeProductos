@@ -7,7 +7,9 @@ import com.s1.ventas.dto.response.VentaResponseDTO;
 import com.s1.ventas.model.DetalleVenta;
 import com.s1.ventas.model.Producto;
 import com.s1.ventas.model.Venta;
+import org.springframework.stereotype.Component;
 
+@Component
 public class DetalleVentaMapper {
 
     public DetalleVentaResponseDTO entidadADTO(DetalleVenta detalleVenta, ProductoResponseDTO dtoP, VentaResponseDTO dtoV) {
