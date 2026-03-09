@@ -1,5 +1,6 @@
 package com.s1.ventas.model;
 
+import com.s1.ventas.service.DetalleVentaService;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
@@ -8,7 +9,7 @@ import java.math.BigDecimal;
 @Table(name = "detalle_venta")
 @Getter @Setter
 @AllArgsConstructor @NoArgsConstructor
-public class DetalleVenta {
+public class DetalleVenta  {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
