@@ -23,13 +23,13 @@ public class DetalleVentaMapper {
         );
     }
 
-    public DetalleVenta DTOAentidad(DetalleVentaRequestDTO dto, Venta venta, Producto producto) {
-        if (dto == null || venta == null || producto == null) return null;
+    public DetalleVenta DTOAentidad(DetalleVentaRequestDTO dto, Venta v, Producto p) {
+        if (dto == null || v == null || p == null) return null;
         DetalleVenta dV = new DetalleVenta();
         dV.setCantidad(dto.cantidad());
         dV.setSubtotal(dto.subtotal());
-        dV.setVenta(venta);
-        dV.setProducto(producto);
+        dV.setVenta(v);
+        dV.setProducto(p);
         return dV;
     }
 

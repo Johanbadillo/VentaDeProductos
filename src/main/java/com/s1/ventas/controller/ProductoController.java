@@ -1,8 +1,8 @@
 package com.s1.ventas.controller;
 
-import com.s1.ventas.dto.request.VentaRequestDTO;
-import com.s1.ventas.dto.response.VentaResponseDTO;
-import com.s1.ventas.service.impl.VentaServiceImpl;
+import com.s1.ventas.dto.request.ProductoRequestDTO;
+import com.s1.ventas.dto.response.ProductoResponseDTO;
+import com.s1.ventas.service.impl.ProductoServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,34 +11,35 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/venta")
+@RequestMapping("/api/producto")
 @RequiredArgsConstructor
 public class ProductoController {
-    private final VentaServiceImpl ventaService;
+
+    private final ProductoServiceImpl ProductoService;
 
     @PostMapping
-    public ResponseEntity<VentaResponseDTO> guardar(@RequestBody VentaRequestDTO dto){
-        return ResponseEntity.status(HttpStatus.CREATED).body(ventaService.guardarVenta(dto));
+    public ResponseEntity<ProductoResponseDTO> guardar(@RequestBody ProductoRequestDTO dto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(ProductoService.guardarProducto(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<VentaResponseDTO> actualizar(@RequestBody VentaRequestDTO dto, @PathVariable Long id){
-        return ResponseEntity.ok().body(ventaService.actualizarVenta(dto, id));
+    public ResponseEntity<ProductoResponseDTO> actualizar(@RequestBody ProductoRequestDTO dto, @PathVariable Long id){
+        return ResponseEntity.ok().body(ProductoService.actualizarProducto(dto, id));
     }
 
     @GetMapping
-    public ResponseEntity<List<VentaResponseDTO>> listarTodos(){
-        return ResponseEntity.ok().body(ventaService.buscarVentas());
+    public ResponseEntity<List<ProductoResponseDTO>> listarTodos(){
+        return ResponseEntity.ok().body(ProductoService.buscarTodos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<VentaResponseDTO> buscarId(@PathVariable Long id){
-        return ResponseEntity.ok().body(ventaService.buscarPorId(id));
+    public ResponseEntity<ProductoResponseDTO> buscarId(@PathVariable Long id){
+        return ResponseEntity.ok().body(ProductoService.buscarPorId(id));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id){
-        ventaService.eliminarVenta(id);
+        ProductoService.eliminarProducto(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
